@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nekto Railway</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071321;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px;background:#0c1d31;border-bottom:1px solid #203650}
+.logo{font-size:25px;font-weight:bold;letter-spacing:1px}
+.logo span{color:#55a5ff}
+header p,.card p{color:#9aafc7}
+main{padding:18px;max-width:1000px;margin:auto}
+.search{display:flex;gap:8px;margin-bottom:20px}
+input{min-width:0;flex:1;padding:15px;border-radius:10px;border:1px solid #29415d;background:#10243b;color:white;font-size:15px}
+button{padding:14px;border:0;border-radius:10px;background:#176bd1;color:white;font-weight:bold}
+h2{font-size:19px}
+#map{height:420px;width:100%;border-radius:14px;border:1px solid #29415d}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.card{padding:20px;background:#10243b;border:1px solid #29415d;border-radius:12px}
+footer{text-align:center;padding:30px;color:#9aafc7}
+@media(max-width:500px){.search{flex-wrap:wrap}.search button{width:100%}#map{height:350px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NEKTO <span>RAILWAY</span></div>
+<p>Железные дороги России</p>
+</header>
+<main>
+<h2>Поиск поездов</h2>
+<div class="search">
+<input id="search" placeholder="Номер поезда или станция">
+<button onclick="searchTrain()">Найти</button>
+</div>
+<h2>Карта</h2>
+<div id="map"></div>
+<div class="cards">
+<div class="card"><h3>🚆 Поезда</h3><p>Пассажирские поезда</p></div>
+<div class="card"><h3>🗺 Маршруты</h3><p>Направления движения</p></div>
+<div class="card"><h3>📍 Станции</h3><p>Железнодорожные станции</p></div>
+<div class="card"><h3>🕒 Расписание</h3><p>Прибытие и отправление</p></div>
+</div>
+</main>
+<footer>NEKTO RAILWAY · Первая версия</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map=L.map('map').setView([61,90],3);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+attribution:'&copy; OpenStreetMap'
+}).addTo(map);
+function searchTrain(){
+const value=document.getElementById('search').value.trim();
+if(!value){alert('Введите номер поезда или станцию');return;}
+alert('Поиск: '+value+'. Расписание пока не подключено.');
+}
+</script>
+</body>
+</html>
