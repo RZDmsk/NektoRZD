@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nekto Railway</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#071321;color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px;background:#0d2038;
+ border-bottom:1px solid #24415f;
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#55a5ff}
+.tag{color:#8eabc9;font-size:12px}
+main{max-width:1100px;margin:auto;padding:20px}
+h2{font-size:19px}
+.search{
+ display:flex;gap:10px;margin:20px 0;
+}
+input{
+ flex:1;min-width:0;padding:15px;
+ background:#10243b;color:white;
+ border:1px solid #29415d;border-radius:10px;
+ font-size:16px;
+}
+button{
+ background:#176bd1;color:white;
+ border:0;border-radius:10px;
+ padding:14px 20px;font-weight:bold;
+}
+#map{
+ height:420px;border-radius:15px;
+ border:1px solid #29415d;
+}
+.cards{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin-top:20px;
+}
+.card{
+ background:#10243b;padding:20px;
+ border:1px solid #29415d;border-radius:12px;
+}
+.card h3{margin-top:0}
+.card p{color:#9aafc7;font-size:14px}
+.status{color:#68b5ff;font-size:12px}
+footer{text-align:center;padding:30px;color:#7992ae}
+@media(max-width:550px){
+ .search{flex-direction:column}
+ .search button{width:100%}
+ #map{height:350px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div>
+  <div class="logo">NEKTO <span>RAILWAY</span></div>
+  <div class="tag">Железные дороги России</div>
+ </div>
+ <div class="tag">BETA 1.0</div>
+</header>
+
+<main>
+ <h2>Поиск поездов и станций</h2>
+
+ <div class="search">
+  <input id="query" placeholder="Номер поезда или станция">
+  <button onclick="search()">Найти</button>
+ </div>
+
+ <h2>Интерактивная карта</h2>
+ <div id="map"></div>
+
+ <div class="cards">
+  <div class="card">
+   <h3>🚆 Поезда</h3>
+   <p>Каталог пассажирских поездов России</p>
+   <div class="status">Раздел готовится</div>
+  </div>
+
+  <div class="card">
+   <h3>🗺 Маршруты</h3>
+   <p>Направления и железнодорожные линии</p>
+   <div class="status">Раздел готовится</div>
+  </div>
+
+  <div class="card">
+   <h3>📍 Станции</h3>
+   <p>Список железнодорожных станций</p>
+   <div class="status">Раздел готовится</div>
+  </div>
+
+  <div class="card">
+   <h3>🕒 Расписание</h3>
+   <p>Прибытие и отправление поездов</p>
+   <div class="status">Источник данных не подключён</div>
+  </div>
+ </div>
+</main>
+
+<footer>
+ NEKTO RAILWAY · 2026
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map=L.map('map').setView([61,90],3);
+
+L.tileLayer(
+ 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+ {attribution:'© OpenStreetMap'}
+).addTo(map);
+
+// Основные города для ориентира
+const cities=[
+ ['Москва',55.7558,37.6173],
+ ['Санкт-Петербург',59.9343,30.3351],
+ ['Екатеринбург',56.8389,60.6057],
+ ['Новосибирск',55.0084,82.9357],
+ ['Иркутск',52.2869,104.3050],
+ ['Владивосток',43.1155,131.8855]
+];
+
+cities.forEach(city=>{
+ L.marker([city[1],city[2]])
+ .addTo(map).bindPopup(city[0]);
+});
+
+function search(){
+ const value=document.getElementById('query').value.trim();
+ if(!value){
+  alert('Введите номер поезда или станцию');
+  return;
+ }
+ alert('Поиск: '+value+
+ '. База реальных поездов будет подключена следующим этапом.');
+}
+</script>
+</body>
+</html>
